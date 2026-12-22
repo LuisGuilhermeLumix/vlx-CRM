@@ -1,7 +1,7 @@
 import { parseCurrencyValue } from './utils'
 import { EVENT_KEYS, EventKey, getEventFromUtmSource } from './eventLabels'
 
-export const COMMISSION_RATE = 0.10
+export const COMMISSION_RATE = 0.15
 
 export interface CRMRow {
   created_at?: string

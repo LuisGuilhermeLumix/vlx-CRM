@@ -13,6 +13,8 @@ import {
   calcValorRecuperado,
   calcComissaoLumix,
   calcFaturamentoFront,
+  calcVendasFront,
+  calcUpsellsFront,
   calcFaturamentoSobFront,
   calcLeadsByEvent,
   calcResponseRateByEvent,
@@ -38,6 +40,8 @@ export interface DashboardMetrics {
   ticketMedio: number
   valorRecuperado: number
   faturamentoFront: number
+  vendasFront: number
+  upsellsFront: number
   comissaoLumix: number
   faturamentoSobFrontPct: number
   leadsByEvent: ByEvent
@@ -63,6 +67,8 @@ const zero: DashboardMetrics = {
   ticketMedio: 0,
   valorRecuperado: 0,
   faturamentoFront: 0,
+  vendasFront: 0,
+  upsellsFront: 0,
   comissaoLumix: 0,
   faturamentoSobFrontPct: 0,
   leadsByEvent: { ...zeroByEvent },
@@ -110,6 +116,8 @@ export function useMetrics() {
         const ticketMedio = calcTicketMedio(rows)
         const valorRecuperado = calcValorRecuperado(rows)
         const faturamentoFront = calcFaturamentoFront(rows)
+        const vendasFront = calcVendasFront(rows)
+        const upsellsFront = calcUpsellsFront(rows)
         const comissaoLumix = calcComissaoLumix(valorRecuperado)
         const faturamentoSobFrontPct = calcFaturamentoSobFront(valorRecuperado, faturamentoFront)
 
@@ -130,6 +138,8 @@ export function useMetrics() {
           ticketMedio,
           valorRecuperado,
           faturamentoFront,
+          vendasFront,
+          upsellsFront,
           comissaoLumix,
           faturamentoSobFrontPct,
           leadsByEvent,

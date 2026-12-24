@@ -161,6 +161,7 @@ function DashboardPage() {
             variant="brand"
             loading={loading}
             value={formatCurrency(m.faturamentoFront)}
+            subInfo={`${formatNumber(m.vendasFront)} vendas · ${formatNumber(m.upsellsFront)} upsells`}
           />
           <MetricCard
             label="Comissão Lumix"

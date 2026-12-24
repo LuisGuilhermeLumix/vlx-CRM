@@ -77,6 +77,25 @@ export function calcFaturamentoFront(rows: CRMRow[]): number {
     .reduce((acc, r) => acc + parseCurrencyValue(r['($)']), 0)
 }
 
+// Vendas do front em quantidade. Upsell não conta como venda: é contado à parte.
+export function calcVendasFront(rows: CRMRow[]): number {
+  return rows.filter(
+    (r) =>
+      r.Event === 'order_paid' &&
+      !(r.utm_source?.toUpperCase().includes('WPP') ?? false) &&
+      r.upsell !== true,
+  ).length
+}
+
+export function calcUpsellsFront(rows: CRMRow[]): number {
+  return rows.filter(
+    (r) =>
+      r.Event === 'order_paid' &&
+      !(r.utm_source?.toUpperCase().includes('WPP') ?? false) &&
+      r.upsell === true,
+  ).length
+}
+
 export function calcFaturamentoSobFront(valorRecuperado: number, faturamentoFront: number): number {
   const total = valorRecuperado + faturamentoFront
   if (!total) return 0

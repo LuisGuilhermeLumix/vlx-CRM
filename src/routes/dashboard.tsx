@@ -20,7 +20,7 @@ import { formatCurrency, formatNumber, formatPercent } from "@/lib/format";
 export const Route = createFileRoute("/dashboard")({
   head: () => ({
     meta: [
-      { title: "Dashboard — Lumix - VLX" },
+      { title: "Dashboard — Lumix - Mont Publishing" },
       { name: "description", content: "Métricas de recuperação de vendas em tempo real." },
     ],
   }),

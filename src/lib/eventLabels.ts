@@ -1,5 +1,5 @@
 export const EVENT_CONFIG = {
-  // A VLX só vende no pix: o único evento de recuperação é o pix gerado.
+  // A Mont Publishing só vende no pix: o único evento de recuperação é o pix gerado.
   generated_pix:  { label: 'Pix Gerado',       color: '#22c55e', utmPrefix: 'WPP_GP' },
 } as const
 

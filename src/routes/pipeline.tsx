@@ -15,7 +15,7 @@ import { formatDataHoraBR } from "@/lib/format";
 export const Route = createFileRoute("/pipeline")({
   head: () => ({
     meta: [
-      { title: "Pipeline — Lumix - VLX" },
+      { title: "Pipeline — Lumix - Mont Publishing" },
       { name: "description", content: "Pipeline de leads no período." },
     ],
   }),

@@ -46,7 +46,7 @@ import {
 export const Route = createFileRoute("/conferencia")({
   head: () => ({
     meta: [
-      { title: "Conferência — Lumix - VLX" },
+      { title: "Conferência — Lumix - Mont Publishing" },
       { name: "description", content: "Conferência do relatório de vendas da Payt com o CRM." },
     ],
   }),

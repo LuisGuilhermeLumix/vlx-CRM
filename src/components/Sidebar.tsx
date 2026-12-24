@@ -6,7 +6,7 @@ import { useAuth } from "@/hooks/useAuth";
 const navItems = [
   { to: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
   { to: "/pipeline", label: "Pipeline (Leads)", icon: Kanban },
-  // Conferência fica fora do menu até existir o relatório da Woovi para a VLX
+  // Conferência fica fora do menu até existir o relatório da Woovi para a Mont Publishing
   // (a rota /conferencia continua no código, apontando para as RPCs vlx_conferencia_*).
 ] as const;
 

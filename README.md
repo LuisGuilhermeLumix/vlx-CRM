@@ -1,6 +1,6 @@
-# VLX CRM — Lumix Recovery Dashboard
+# Mont Publishing CRM — Lumix Recovery Dashboard
 
-Dashboard de recuperação de vendas via WhatsApp da VLX (produto inicial: Retrato do Amor).
+Dashboard de recuperação de vendas via WhatsApp da Mont Publishing (produto inicial: Retrato do Amor).
 Duplicado do CRM da Oblivium Digital em 18/12/2026 para servir de base.
 
 Stack: React 19 · TanStack Router · Tailwind 4 · Supabase · Recharts · Vite
@@ -15,8 +15,8 @@ Stack: React 19 · TanStack Router · Tailwind 4 · Supabase · Recharts · Vite
 
 ## Pendente de adaptação (ainda igual à Oblivium)
 
-- Coluna "Frascos" na tabela de vendas (a VLX é infoproduto)
-- Card "Carrinhos abandonados" conta `Event = abandoned_cart`; na VLX o evento é só `generated_pix`
+- Coluna "Frascos" na tabela de vendas (a Mont Publishing é infoproduto)
+- Card "Carrinhos abandonados" conta `Event = abandoned_cart`; na Mont Publishing o evento é só `generated_pix`
 - Comissão da Lumix em `src/lib/metrics.ts` (`COMMISSION_RATE`)
 - Aba Conferência: fora do menu; depende de RPCs `vlx_conferencia_*` que ainda não existem
 

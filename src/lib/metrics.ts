@@ -17,21 +17,31 @@ export interface CRMRow {
   upsell?: boolean | null
 }
 
-export function calcAbandonedCarts(rows: CRMRow[]): number {
-  return rows.filter((r) => r.Event === 'abandoned_cart').length
+const WPP = (r: CRMRow) => r.utm_source?.toUpperCase().includes('WPP') ?? false
+const comStatus = (r: CRMRow) => r.status !== null && r.status !== '' && r.status !== undefined
+
+// Venda recuperada: compra do produto principal com source WPP. Upsell nunca conta como recuperada.
+const recuperada = (r: CRMRow) => r.Event === 'order_paid' && WPP(r) && r.upsell !== true
+
+// Leads de pix gerado (com e sem disparo).
+export function calcPixGerados(rows: CRMRow[]): number {
+  return rows.filter((r) => r.Event === 'generated_pix').length
+}
+
+// Leads de pix gerado que receberam o disparo (status preenchido).
+export function calcDisparos(rows: CRMRow[]): number {
+  return rows.filter((r) => r.Event === 'generated_pix' && comStatus(r)).length
 }
 
 export function calcResponseRate(rows: CRMRow[]): number {
-  const disparos = rows.filter(
-    (r) => r.Event === 'abandoned_cart' && r.status !== null && r.status !== '' && r.status !== undefined,
-  )
+  const disparos = rows.filter((r) => r.Event === 'generated_pix' && comStatus(r))
   if (!disparos.length) return 0
   const responderam = disparos.filter((r) => r.status !== 'primeiro_contato')
   return (responderam.length / disparos.length) * 100
 }
 
 export function calcRecoveredSales(rows: CRMRow[]): number {
-  return rows.filter((r) => r.Event === 'order_paid' && (r.utm_source?.toUpperCase().includes('WPP') ?? false)).length
+  return rows.filter(recuperada).length
 }
 
 // Quantas das vendas recuperadas são upsell. É só um recorte informativo:
@@ -45,13 +55,14 @@ export function calcRecoveredUpsells(rows: CRMRow[]): number {
   ).length
 }
 
-export function calcConversionRate(recoveredSales: number, abandonedCarts: number): number {
-  if (!abandonedCarts) return 0
-  return (recoveredSales / abandonedCarts) * 100
+// Conversão: vendas recuperadas sobre os leads que receberam disparo.
+export function calcConversionRate(recoveredSales: number, disparos: number): number {
+  if (!disparos) return 0
+  return (recoveredSales / disparos) * 100
 }
 
 export function calcTicketMedio(rows: CRMRow[]): number {
-  const wppSales = rows.filter((r) => r.Event === 'order_paid' && (r.utm_source?.toUpperCase().includes('WPP') ?? false))
+  const wppSales = rows.filter(recuperada)
   if (!wppSales.length) return 0
   const total = wppSales.reduce((acc, r) => acc + parseCurrencyValue(r['($)']), 0)
   return total / wppSales.length
@@ -59,7 +70,7 @@ export function calcTicketMedio(rows: CRMRow[]): number {
 
 export function calcValorRecuperado(rows: CRMRow[]): number {
   return rows
-    .filter((r) => r.Event === 'order_paid' && (r.utm_source?.toUpperCase().includes('WPP') ?? false))
+    .filter(recuperada)
     .reduce((acc, r) => acc + parseCurrencyValue(r['($)']), 0)
 }
 
@@ -67,33 +78,20 @@ export function calcComissaoLumix(valorRecuperado: number): number {
   return valorRecuperado * COMMISSION_RATE
 }
 
+// Front: tudo que foi pago e não é venda recuperada (inclui todo upsell).
 export function calcFaturamentoFront(rows: CRMRow[]): number {
   return rows
-    .filter(
-      (r) =>
-        r.Event === 'order_paid' &&
-        !(r.utm_source?.toUpperCase().includes('WPP') ?? false),
-    )
+    .filter((r) => r.Event === 'order_paid' && !recuperada(r))
     .reduce((acc, r) => acc + parseCurrencyValue(r['($)']), 0)
 }
 
 // Vendas do front em quantidade. Upsell não conta como venda: é contado à parte.
 export function calcVendasFront(rows: CRMRow[]): number {
-  return rows.filter(
-    (r) =>
-      r.Event === 'order_paid' &&
-      !(r.utm_source?.toUpperCase().includes('WPP') ?? false) &&
-      r.upsell !== true,
-  ).length
+  return rows.filter((r) => r.Event === 'order_paid' && !WPP(r) && r.upsell !== true).length
 }
 
 export function calcUpsellsFront(rows: CRMRow[]): number {
-  return rows.filter(
-    (r) =>
-      r.Event === 'order_paid' &&
-      !(r.utm_source?.toUpperCase().includes('WPP') ?? false) &&
-      r.upsell === true,
-  ).length
+  return rows.filter((r) => r.Event === 'order_paid' && r.upsell === true).length
 }
 
 export function calcFaturamentoSobFront(valorRecuperado: number, faturamentoFront: number): number {

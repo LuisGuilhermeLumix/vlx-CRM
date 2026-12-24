@@ -51,6 +51,7 @@ export function useChartData() {
             .lt('created_at', fim)
             .eq('Event', 'order_paid')
             .ilike('utm_source', '%WPP%')
+            .not('upsell', 'is', true)
 
           // Array vazio = "Todos": sem filtro de produto
           if (selectedProducts.length > 0) q = q.in('product', selectedProducts)

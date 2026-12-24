@@ -4,7 +4,8 @@ import { useFilters } from './useFilters'
 import { limitesDoPeriodo } from '@/lib/dates'
 import { fetchAll } from '@/lib/fetchAll'
 import {
-  calcAbandonedCarts,
+  calcPixGerados,
+  calcDisparos,
   calcResponseRate,
   calcRecoveredSales,
   calcRecoveredUpsells,
@@ -32,7 +33,8 @@ const TABLE = 'vlx_info_br_CRM'
 type ByEvent = Record<EventKey, number>
 
 export interface DashboardMetrics {
-  carrinhosAbandonados: number
+  pixGerados: number
+  disparos: number
   taxaResposta: number
   vendasRecuperadas: number
   vendasRecuperadasUpsell: number
@@ -59,7 +61,8 @@ const zeroByEvent: ByEvent = EVENT_KEYS.reduce((acc, k) => {
 }, {} as ByEvent)
 
 const zero: DashboardMetrics = {
-  carrinhosAbandonados: 0,
+  pixGerados: 0,
+  disparos: 0,
   taxaResposta: 0,
   vendasRecuperadas: 0,
   vendasRecuperadasUpsell: 0,
@@ -108,11 +111,12 @@ export function useMetrics() {
 
         if (cancelled) return
 
-        const carrinhosAbandonados = calcAbandonedCarts(rows)
+        const pixGerados = calcPixGerados(rows)
+        const disparos = calcDisparos(rows)
         const taxaResposta = calcResponseRate(rows)
         const vendasRecuperadas = calcRecoveredSales(rows)
         const vendasRecuperadasUpsell = calcRecoveredUpsells(rows)
-        const taxaConversao = calcConversionRate(vendasRecuperadas, carrinhosAbandonados)
+        const taxaConversao = calcConversionRate(vendasRecuperadas, disparos)
         const ticketMedio = calcTicketMedio(rows)
         const valorRecuperado = calcValorRecuperado(rows)
         const faturamentoFront = calcFaturamentoFront(rows)
@@ -130,7 +134,8 @@ export function useMetrics() {
         const frontByEvent = calcFaturamentoSobFrontByEvent(valorByEvent, faturamentoFront)
 
         setMetrics({
-          carrinhosAbandonados,
+          pixGerados,
+          disparos,
           taxaResposta,
           vendasRecuperadas,
           vendasRecuperadasUpsell,

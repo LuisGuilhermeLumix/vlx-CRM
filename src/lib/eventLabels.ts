@@ -1,6 +1,5 @@
 export const EVENT_CONFIG = {
-  abandoned_cart: { label: 'Carr. Abandonado', color: '#f59e0b', utmPrefix: 'WPP_AC' },
-  refused_card:   { label: 'Cartão Recusado',  color: '#ef4444', utmPrefix: 'WPP_RC' },
+  // A VLX só vende no pix: o único evento de recuperação é o pix gerado.
   generated_pix:  { label: 'Pix Gerado',       color: '#22c55e', utmPrefix: 'WPP_GP' },
 } as const
 

@@ -1,7 +1,8 @@
 import { Link, useLocation, useNavigate } from "@tanstack/react-router";
-import { LayoutDashboard, LogOut, Kanban } from "lucide-react";
+import { LayoutDashboard, LogOut, Kanban, MessagesSquare } from "lucide-react";
 import { Logo } from "./Logo";
 import { useAuth } from "@/hooks/useAuth";
+import { isLumix } from "@/lib/lumix";
 
 const navItems = [
   { to: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
@@ -10,13 +11,17 @@ const navItems = [
   // (a rota /conferencia continua no código, apontando para as RPCs vlx_conferencia_*).
 ] as const;
 
+// Só os logins da Lumix veem esta área.
+const lumixItems = [{ to: "/followup", label: "Follow-up", icon: MessagesSquare }] as const;
+
 interface SidebarProps {
   onNavigate?: () => void;
 }
 
 export function Sidebar({ onNavigate }: SidebarProps = {}) {
   const location = useLocation();
-  const { signOut } = useAuth();
+  const { user, signOut } = useAuth();
+  const itens = isLumix(user?.email) ? [...navItems, ...lumixItems] : navItems;
   const navigate = useNavigate();
 
   return (
@@ -32,7 +37,7 @@ export function Sidebar({ onNavigate }: SidebarProps = {}) {
       </div>
 
       <nav className="flex-1 flex flex-col gap-0.5">
-        {navItems.map((item) => {
+        {itens.map((item) => {
           const active = location.pathname.startsWith(item.to);
           const Icon = item.icon;
           return (

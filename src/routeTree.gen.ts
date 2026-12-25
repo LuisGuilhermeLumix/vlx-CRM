@@ -9,25 +9,16 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as PipelineRouteImport } from './routes/pipeline'
-import { Route as LoginRouteImport } from './routes/login'
-import { Route as DashboardRouteImport } from './routes/dashboard'
-import { Route as ConferenciaRouteImport } from './routes/conferencia'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ConferenciaRouteImport } from './routes/conferencia'
+import { Route as DashboardRouteImport } from './routes/dashboard'
+import { Route as FollowupRouteImport } from './routes/followup'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as PipelineRouteImport } from './routes/pipeline'
 
-const PipelineRoute = PipelineRouteImport.update({
-  id: '/pipeline',
-  path: '/pipeline',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LoginRoute = LoginRouteImport.update({
-  id: '/login',
-  path: '/login',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const DashboardRoute = DashboardRouteImport.update({
-  id: '/dashboard',
-  path: '/dashboard',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ConferenciaRoute = ConferenciaRouteImport.update({
@@ -35,9 +26,24 @@ const ConferenciaRoute = ConferenciaRouteImport.update({
   path: '/conferencia',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const DashboardRoute = DashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FollowupRoute = FollowupRouteImport.update({
+  id: '/followup',
+  path: '/followup',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PipelineRoute = PipelineRouteImport.update({
+  id: '/pipeline',
+  path: '/pipeline',
   getParentRoute: () => rootRouteImport,
 } as any)
 
@@ -45,6 +51,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/conferencia': typeof ConferenciaRoute
   '/dashboard': typeof DashboardRoute
+  '/followup': typeof FollowupRoute
   '/login': typeof LoginRoute
   '/pipeline': typeof PipelineRoute
 }
@@ -52,6 +59,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/conferencia': typeof ConferenciaRoute
   '/dashboard': typeof DashboardRoute
+  '/followup': typeof FollowupRoute
   '/login': typeof LoginRoute
   '/pipeline': typeof PipelineRoute
 }
@@ -60,46 +68,42 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/conferencia': typeof ConferenciaRoute
   '/dashboard': typeof DashboardRoute
+  '/followup': typeof FollowupRoute
   '/login': typeof LoginRoute
   '/pipeline': typeof PipelineRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/conferencia' | '/dashboard' | '/login' | '/pipeline'
+  fullPaths:
+    '/' | '/conferencia' | '/dashboard' | '/followup' | '/login' | '/pipeline'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/conferencia' | '/dashboard' | '/login' | '/pipeline'
-  id: '__root__' | '/' | '/conferencia' | '/dashboard' | '/login' | '/pipeline'
+  to: '/' | '/conferencia' | '/dashboard' | '/followup' | '/login' | '/pipeline'
+  id:
+    | '__root__'
+    | '/'
+    | '/conferencia'
+    | '/dashboard'
+    | '/followup'
+    | '/login'
+    | '/pipeline'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ConferenciaRoute: typeof ConferenciaRoute
   DashboardRoute: typeof DashboardRoute
+  FollowupRoute: typeof FollowupRoute
   LoginRoute: typeof LoginRoute
   PipelineRoute: typeof PipelineRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/pipeline': {
-      id: '/pipeline'
-      path: '/pipeline'
-      fullPath: '/pipeline'
-      preLoaderRoute: typeof PipelineRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/login': {
-      id: '/login'
-      path: '/login'
-      fullPath: '/login'
-      preLoaderRoute: typeof LoginRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/dashboard': {
-      id: '/dashboard'
-      path: '/dashboard'
-      fullPath: '/dashboard'
-      preLoaderRoute: typeof DashboardRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/conferencia': {
@@ -109,11 +113,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ConferenciaRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/dashboard': {
+      id: '/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof DashboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/followup': {
+      id: '/followup'
+      path: '/followup'
+      fullPath: '/followup'
+      preLoaderRoute: typeof FollowupRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pipeline': {
+      id: '/pipeline'
+      path: '/pipeline'
+      fullPath: '/pipeline'
+      preLoaderRoute: typeof PipelineRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -123,6 +148,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ConferenciaRoute: ConferenciaRoute,
   DashboardRoute: DashboardRoute,
+  FollowupRoute: FollowupRoute,
   LoginRoute: LoginRoute,
   PipelineRoute: PipelineRoute,
 }
